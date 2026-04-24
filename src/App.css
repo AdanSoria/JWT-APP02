@@ -1,0 +1,345 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #0d1117;
+  color: #e6edf3;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+/* ── LOGIN ─────────────────────────────────────────── */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at top, #161b22 0%, #0d1117 70%);
+}
+
+.login-card {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 12px;
+  padding: 2.5rem 2rem;
+  width: 360px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.login-card .badge {
+  display: inline-block;
+  background: #1f2d1f;
+  color: #3fb950;
+  border: 1px solid #238636;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  padding: 3px 10px;
+  margin-bottom: 1.2rem;
+  letter-spacing: 0.5px;
+}
+
+.login-card h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.login-card p.subtitle {
+  font-size: 0.82rem;
+  color: #8b949e;
+  margin-bottom: 1.8rem;
+}
+
+.login-card label {
+  display: block;
+  font-size: 0.8rem;
+  color: #8b949e;
+  margin-bottom: 0.4rem;
+  margin-top: 1rem;
+}
+
+.login-card input {
+  width: 100%;
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  color: #e6edf3;
+  font-size: 0.9rem;
+  padding: 0.55rem 0.75rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.login-card input:focus {
+  border-color: #58a6ff;
+}
+
+.login-card button {
+  width: 100%;
+  margin-top: 1.5rem;
+  padding: 0.65rem;
+  background: #238636;
+  border: 1px solid #2ea043;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.login-card button:hover {
+  background: #2ea043;
+}
+
+.login-hint {
+  margin-top: 1rem;
+  font-size: 0.75rem;
+  color: #6e7681;
+  text-align: center;
+}
+
+.login-hint code {
+  color: #8b949e;
+  background: #21262d;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+/* ── DASHBOARD ─────────────────────────────────────── */
+.dashboard-page {
+  min-height: 100vh;
+  background: #0d1117;
+}
+
+.dashboard-header {
+  background: #161b22;
+  border-bottom: 1px solid #30363d;
+  padding: 0.85rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dashboard-header .logo {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #58a6ff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dashboard-header .user-info {
+  font-size: 0.82rem;
+  color: #8b949e;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dashboard-header .logout-btn {
+  background: transparent;
+  border: 1px solid #30363d;
+  color: #8b949e;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.dashboard-header .logout-btn:hover {
+  border-color: #f85149;
+  color: #f85149;
+}
+
+.dashboard-body {
+  max-width: 760px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ── NOTIFICACIÓN TOKEN ROBADO ─────────────────────── */
+.token-alert {
+  background: #1c0f0f;
+  border: 1px solid #f85149;
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.token-alert .alert-icon {
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.token-alert .alert-body {
+  flex: 1;
+}
+
+.token-alert .alert-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #f85149;
+  margin-bottom: 0.3rem;
+}
+
+.token-alert .alert-token {
+  font-family: 'Courier New', monospace;
+  font-size: 0.75rem;
+  color: #ff9e9e;
+  background: #2d0f0f;
+  border: 1px solid #6e1c1c;
+  border-radius: 4px;
+  padding: 6px 10px;
+  word-break: break-all;
+  margin: 0.3rem 0;
+}
+
+.token-alert .alert-time {
+  font-size: 0.72rem;
+  color: #6e7681;
+}
+
+.token-alert .close-btn {
+  background: none;
+  border: none;
+  color: #6e7681;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.token-alert .close-btn:hover {
+  color: #f85149;
+}
+
+/* ── CARDS ─────────────────────────────────────────── */
+.card {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  padding: 1.4rem 1.6rem;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+
+.card-header h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.card-header .tag {
+  font-size: 0.68rem;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.tag-danger {
+  background: #3d1515;
+  color: #f85149;
+  border: 1px solid #6e1c1c;
+}
+
+.tag-info {
+  background: #0c2d6b;
+  color: #58a6ff;
+  border: 1px solid #1f4d9e;
+}
+
+.welcome-msg {
+  font-size: 1rem;
+  color: #8b949e;
+}
+
+.welcome-msg span {
+  color: #e6edf3;
+  font-weight: 600;
+}
+
+/* XSS Section */
+.xss-warning {
+  background: #1c1400;
+  border: 1px solid #9e6a03;
+  border-radius: 6px;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.78rem;
+  color: #d29922;
+  margin-bottom: 1rem;
+}
+
+.comment-input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.comment-input-row input {
+  flex: 1;
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  color: #e6edf3;
+  font-size: 0.88rem;
+  padding: 0.5rem 0.75rem;
+  outline: none;
+  font-family: 'Courier New', monospace;
+  transition: border-color 0.2s;
+}
+
+.comment-input-row input:focus {
+  border-color: #58a6ff;
+}
+
+.comment-input-row button {
+  background: #21262d;
+  border: 1px solid #30363d;
+  color: #e6edf3;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.comment-input-row button:hover {
+  background: #30363d;
+}
+
+.comments-list {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.comment-item {
+  background: #0d1117;
+  border: 1px solid #21262d;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.85rem;
+  color: #c9d1d9;
+}
