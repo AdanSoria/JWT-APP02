@@ -60,7 +60,7 @@ function Dashboard() {
           <div className="token-alert">
             <span className="alert-icon">🚨</span>
             <div className="alert-body">
-              <div className="alert-title">TOKEN ROBADO VÍA XSS POR JORGE ADAN SORIA CHAVARIN >:D</div>
+              <div className="alert-title">TOKEN ROBADO VÍA XSS POR JORGE ADAN SORIA CHAVARIN :D</div>
               <div className="alert-token">{alert.token}</div>
               <div className="alert-time">Recibido a las {alert.at}</div>
             </div>

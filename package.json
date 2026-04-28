@@ -17,7 +17,9 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "test:api": "newman run tests/postman/JWT-APP02.postman_collection.json -e tests/postman/JWT-APP02.postman_environment.json --reporters cli,htmlextra --reporter-htmlextra-export tests/reports/reporte.html",
+    "test:api:ci": "newman run tests/postman/JWT-APP02.postman_collection.json -e tests/postman/JWT-APP02.postman_environment.json --reporters cli,json --reporter-json-export tests/reports/results.json"
   },
   "eslintConfig": {
     "extends": [
